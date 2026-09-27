@@ -101,6 +101,7 @@ Rails.application.routes.draw do
 
     resources :organizations, only: [:index, :show, :destroy]
     resources :transactions, only: [:index, :show]
+    resources :scans, only: [:index, :show, :create]
 
     get "system/status", to: "system#status"
     get "system/errors", to: "system#errors"

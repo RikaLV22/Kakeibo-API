@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_09_23_064516) do
+ActiveRecord::Schema[8.1].define(version: 2026_09_27_063940) do
   create_table "accounts", charset: "utf8mb3", force: :cascade do |t|
     t.string "account_number"
     t.string "account_scope", default: "personal", null: false
@@ -125,6 +125,21 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_23_064516) do
     t.index ["public_id"], name: "index_organizations_on_public_id", unique: true
   end
 
+  create_table "scan_runs", charset: "utf8mb3", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.integer "duration_ms"
+    t.text "error_message"
+    t.datetime "finished_at"
+    t.json "results"
+    t.datetime "started_at"
+    t.string "status", default: "queued", null: false
+    t.json "summary"
+    t.bigint "triggered_by_id"
+    t.datetime "updated_at", null: false
+    t.index ["status", "created_at"], name: "index_scan_runs_on_status_and_created_at"
+    t.index ["triggered_by_id"], name: "index_scan_runs_on_triggered_by_id"
+  end
+
   create_table "system_error_logs", charset: "utf8mb3", force: :cascade do |t|
     t.string "action_name"
     t.text "backtrace"
@@ -185,6 +200,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_23_064516) do
   add_foreign_key "admin_logs", "users", column: "admin_id"
   add_foreign_key "organization_memberships", "organizations"
   add_foreign_key "organization_memberships", "users"
+  add_foreign_key "scan_runs", "users", column: "triggered_by_id"
   add_foreign_key "system_error_logs", "users"
   add_foreign_key "transactions", "accounts"
   add_foreign_key "transactions", "organizations"
