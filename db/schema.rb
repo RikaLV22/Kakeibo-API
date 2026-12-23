@@ -10,7 +10,32 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_09_27_063940) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_23_073031) do
+  create_table "account_operations", charset: "utf8mb3", force: :cascade do |t|
+    t.bigint "account_id"
+    t.decimal "amount", precision: 12, scale: 2, null: false
+    t.decimal "balance_after", precision: 12, scale: 2
+    t.decimal "balance_before", precision: 12, scale: 2
+    t.datetime "created_at", null: false
+    t.bigint "from_account_id"
+    t.decimal "from_balance_after", precision: 12, scale: 2
+    t.decimal "from_balance_before", precision: 12, scale: 2
+    t.string "operation_type", null: false
+    t.bigint "to_account_id"
+    t.decimal "to_balance_after", precision: 12, scale: 2
+    t.decimal "to_balance_before", precision: 12, scale: 2
+    t.datetime "updated_at", null: false
+    t.bigint "user_id", null: false
+    t.index ["account_id", "created_at"], name: "index_account_operations_on_account_id_and_created_at"
+    t.index ["account_id"], name: "index_account_operations_on_account_id"
+    t.index ["from_account_id", "created_at"], name: "index_account_operations_on_from_account_id_and_created_at"
+    t.index ["from_account_id"], name: "index_account_operations_on_from_account_id"
+    t.index ["to_account_id", "created_at"], name: "index_account_operations_on_to_account_id_and_created_at"
+    t.index ["to_account_id"], name: "index_account_operations_on_to_account_id"
+    t.index ["user_id", "created_at"], name: "index_account_operations_on_user_id_and_created_at"
+    t.index ["user_id"], name: "index_account_operations_on_user_id"
+  end
+
   create_table "accounts", charset: "utf8mb3", force: :cascade do |t|
     t.string "account_number"
     t.string "account_scope", default: "personal", null: false
@@ -192,6 +217,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_27_063940) do
     t.index ["public_id"], name: "index_users_on_public_id", unique: true
   end
 
+  add_foreign_key "account_operations", "accounts"
+  add_foreign_key "account_operations", "accounts", column: "from_account_id"
+  add_foreign_key "account_operations", "accounts", column: "to_account_id"
+  add_foreign_key "account_operations", "users"
   add_foreign_key "accounts", "banks"
   add_foreign_key "accounts", "organizations"
   add_foreign_key "accounts", "users"
